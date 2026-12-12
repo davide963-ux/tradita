@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CarpetFrame } from "@/components/CarpetFrame";
+import { ModelStage } from "@/components/ModelStage";
 import { HeirloomIcon, KilimDivider } from "@/components/Motifs";
+import { hasModel } from "@/components/models/registry";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { heirlooms, type Heirloom } from "@/lib/content";
@@ -12,24 +14,16 @@ export const metadata: Metadata = {
 };
 
 /**
- * Display case for one object. Without a model it shows the line icon and a
- * "coming soon" badge; with a Sketchfab model it embeds the official viewer.
+ * Display case for one object: an interactive 3D model when one is coded
+ * (see components/models/registry.ts), otherwise the line icon + "coming soon".
  */
 function Vitrine({ item }: { item: Heirloom }) {
-  const { model } = item;
+  const live = hasModel(item.key);
   return (
-    <figure className={`vitrine${model ? " vitrine-live" : ""}`}>
+    <figure className={`vitrine${live ? " vitrine-live" : ""}`}>
       <div className="vitrine-stage">
-        {model ? (
-          <iframe
-            className="vitrine-frame"
-            title={`${item.name} — model 3D`}
-            // dnt=1: Sketchfab's do-not-track flag; dark UI matches the case.
-            src={`https://sketchfab.com/models/${model.id}/embed?ui_theme=dark&dnt=1`}
-            loading="lazy"
-            allow="autoplay; fullscreen; xr-spatial-tracking"
-            allowFullScreen
-          />
+        {hasModel(item.key) ? (
+          <ModelStage name={item.key} label={item.name} />
         ) : (
           <>
             <HeirloomIcon name={item.key} className="vitrine-icon" />
@@ -38,21 +32,7 @@ function Vitrine({ item }: { item: Heirloom }) {
         )}
       </div>
       <div className="vitrine-plinth" aria-hidden="true" />
-      {model ? (
-        <figcaption className="vitrine-credit">
-          Modeli 3D:{" "}
-          <a href={model.url} target="_blank" rel="nofollow noopener noreferrer">
-            {model.title}
-          </a>{" "}
-          nga{" "}
-          <a href={model.authorUrl} target="_blank" rel="nofollow noopener noreferrer">
-            {model.author}
-          </a>{" "}
-          në Sketchfab
-        </figcaption>
-      ) : (
-        <figcaption className="sr-only">{item.name}</figcaption>
-      )}
+      <figcaption className="sr-only">{item.name}</figcaption>
     </figure>
   );
 }

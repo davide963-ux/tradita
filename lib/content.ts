@@ -54,25 +54,14 @@ export const formats = {
 };
 
 // Old Albanian objects shown on /senduku (the dowry chest page).
-// `model` describes the 3D model shown in the display case; while it is null the
-// page shows the line icon with a "coming soon" badge. Sketchfab models are embedded
-// via their official iframe and MUST keep the author credit (license requirement).
-export type SketchfabModel = {
-  kind: "sketchfab";
-  id: string; // the hex id from the Sketchfab URL
-  title: string;
-  author: string;
-  authorUrl: string;
-  url: string;
-};
-
+// Objects with a coded 3D model are listed in components/models/registry.ts;
+// the others show the line icon with a "coming soon" badge.
 export type Heirloom = {
   key: "qeleshe" | "xhubleta" | "lahuta" | "ibrik" | "djep" | "furka";
   name: string;
   text: string;
   story: string;
   material: string;
-  model: SketchfabModel | null;
 };
 
 export const heirlooms: {
@@ -98,7 +87,6 @@ export const heirlooms: {
       text: "Kapela e bardhë prej leshi, simbol i burrërisë dhe nderit.",
       story: "Qeleshja punohet me dorë nga leshi i deles, i shtypur derisa bëhet shajak i fortë. Forma dhe lartësia ndryshojnë nga krahina në krahinë, dhe për shumë burra ishte pjesa që nuk mungonte kurrë nga veshja.",
       material: "Lesh i shtypur (shajak)",
-      model: null,
     },
     {
       key: "xhubleta",
@@ -106,7 +94,6 @@ export const heirlooms: {
       text: "Veshja e lashtë e grave të Veriut, mbi 4000 vjet histori.",
       story: "Fundi në formë kambane, i qepur me rripa shajaku dhe i zbukuruar me gajtanë, vishej nga gratë e Malësisë. Çdo zbukurim tregonte moshën, krahinën dhe gjendjen e gruas që e mbante.",
       material: "Shajak, lesh dhe gajtan",
-      model: null,
     },
     {
       key: "lahuta",
@@ -114,14 +101,6 @@ export const heirlooms: {
       text: "Instrumenti me një tel që shoqëronte këngët e kreshnikëve.",
       story: "Lahuta gdhendet nga një copë e vetme druri dhe luhet me hark. Pranë oxhakut, lahutari këndonte për Mujin e Halilin, duke e ruajtur historinë gojë më gojë.",
       material: "Dru i gdhendur, tel prej qime kali",
-      model: {
-        kind: "sketchfab",
-        id: "dc9c89f8df524d6795c95a4774a75b97",
-        title: "Lahute, MuStruMu di Reggio Calabria",
-        author: "domediati",
-        authorUrl: "https://sketchfab.com/domediati",
-        url: "https://sketchfab.com/3d-models/lahute-mustrumu-di-reggio-calabria-dc9c89f8df524d6795c95a4774a75b97",
-      },
     },
     {
       key: "ibrik",
@@ -129,7 +108,6 @@ export const heirlooms: {
       text: "Ena e bakrit për ujë e kafe, që shkëlqen pranë oxhakut.",
       story: "Bakërxhinjtë e farkëtonin me çekiç dhe e kallajisnin nga brenda. Ibriku i ndritshëm ishte krenaria e shtëpisë dhe shenjë që miku pritej gjithmonë me ujë të freskët.",
       material: "Bakër i farkëtuar, i kallajisur",
-      model: null,
     },
     {
       key: "djep",
@@ -137,7 +115,6 @@ export const heirlooms: {
       text: "Djepi prej druri, i gdhendur me motive mbrojtëse.",
       story: "Djepi gdhendej nga babai ose gjyshi dhe trashëgohej brez pas brezi. Mbi të vendoseshin motive dhe hajmali që mendohej se e mbronin foshnjën nga syri i keq.",
       material: "Dru arre ose pishe, i gdhendur",
-      model: null,
     },
     {
       key: "furka",
@@ -145,7 +122,6 @@ export const heirlooms: {
       text: "Vegla me të cilën gjyshet tjerrnin leshin për qilima.",
       story: "Me furkën nën sqetull dhe boshtin në dorë, gratë tjerrnin leshin edhe kur ecnin pas bagëtive. Prej këtij peri thureshin qilimat, shajaku dhe veshjet e gjithë familjes.",
       material: "Dru, lesh i patjerrë",
-      model: null,
     },
   ],
 };
