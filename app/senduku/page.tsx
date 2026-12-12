@@ -12,19 +12,47 @@ export const metadata: Metadata = {
 };
 
 /**
- * Display case for one object. While `item.model` is null it shows the line icon
- * and a "coming soon" badge; the 3D viewer will render inside `.vitrine-stage`
- * once a model file is added, without changing the surrounding layout.
+ * Display case for one object. Without a model it shows the line icon and a
+ * "coming soon" badge; with a Sketchfab model it embeds the official viewer.
  */
 function Vitrine({ item }: { item: Heirloom }) {
+  const { model } = item;
   return (
-    <figure className="vitrine" data-model={item.model ?? undefined}>
+    <figure className={`vitrine${model ? " vitrine-live" : ""}`}>
       <div className="vitrine-stage">
-        <HeirloomIcon name={item.key} className="vitrine-icon" />
-        {!item.model && <span className="vitrine-badge">{heirlooms.modelPending}</span>}
+        {model ? (
+          <iframe
+            className="vitrine-frame"
+            title={`${item.name} — model 3D`}
+            // dnt=1: Sketchfab's do-not-track flag; dark UI matches the case.
+            src={`https://sketchfab.com/models/${model.id}/embed?ui_theme=dark&dnt=1`}
+            loading="lazy"
+            allow="autoplay; fullscreen; xr-spatial-tracking"
+            allowFullScreen
+          />
+        ) : (
+          <>
+            <HeirloomIcon name={item.key} className="vitrine-icon" />
+            <span className="vitrine-badge">{heirlooms.modelPending}</span>
+          </>
+        )}
       </div>
       <div className="vitrine-plinth" aria-hidden="true" />
-      <figcaption className="sr-only">{item.name}</figcaption>
+      {model ? (
+        <figcaption className="vitrine-credit">
+          Modeli 3D:{" "}
+          <a href={model.url} target="_blank" rel="nofollow noopener noreferrer">
+            {model.title}
+          </a>{" "}
+          nga{" "}
+          <a href={model.authorUrl} target="_blank" rel="nofollow noopener noreferrer">
+            {model.author}
+          </a>{" "}
+          në Sketchfab
+        </figcaption>
+      ) : (
+        <figcaption className="sr-only">{item.name}</figcaption>
+      )}
     </figure>
   );
 }

@@ -54,15 +54,25 @@ export const formats = {
 };
 
 // Old Albanian objects shown on /senduku (the dowry chest page).
-// `model` will hold the path of the 3D file (e.g. "/models/qeleshe.glb" in /public)
-// once it exists; while it is null the page shows an empty display case.
+// `model` describes the 3D model shown in the display case; while it is null the
+// page shows the line icon with a "coming soon" badge. Sketchfab models are embedded
+// via their official iframe and MUST keep the author credit (license requirement).
+export type SketchfabModel = {
+  kind: "sketchfab";
+  id: string; // the hex id from the Sketchfab URL
+  title: string;
+  author: string;
+  authorUrl: string;
+  url: string;
+};
+
 export type Heirloom = {
   key: "qeleshe" | "xhubleta" | "lahuta" | "ibrik" | "djep" | "furka";
   name: string;
   text: string;
   story: string;
   material: string;
-  model: string | null;
+  model: SketchfabModel | null;
 };
 
 export const heirlooms: {
@@ -104,7 +114,14 @@ export const heirlooms: {
       text: "Instrumenti me një tel që shoqëronte këngët e kreshnikëve.",
       story: "Lahuta gdhendet nga një copë e vetme druri dhe luhet me hark. Pranë oxhakut, lahutari këndonte për Mujin e Halilin, duke e ruajtur historinë gojë më gojë.",
       material: "Dru i gdhendur, tel prej qime kali",
-      model: null,
+      model: {
+        kind: "sketchfab",
+        id: "dc9c89f8df524d6795c95a4774a75b97",
+        title: "Lahute, MuStruMu di Reggio Calabria",
+        author: "domediati",
+        authorUrl: "https://sketchfab.com/domediati",
+        url: "https://sketchfab.com/3d-models/lahute-mustrumu-di-reggio-calabria-dc9c89f8df524d6795c95a4774a75b97",
+      },
     },
     {
       key: "ibrik",
