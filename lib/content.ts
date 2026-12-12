@@ -7,12 +7,13 @@ export const brand = {
   city: "Tiranë",
 };
 
+// Absolute hrefs ("/#…") so the same nav works from every route.
 export const nav = [
-  { href: "#koncepti", label: "Koncepti" },
-  { href: "#eksperienca", label: "Eksperienca" },
-  { href: "#formatet", label: "Formatet" },
-  { href: "#senduku", label: "Sënduku" },
-  { href: "#perse", label: "Përse ne" },
+  { href: "/#koncepti", label: "Koncepti" },
+  { href: "/#eksperienca", label: "Eksperienca" },
+  { href: "/#formatet", label: "Formatet" },
+  { href: "/senduku", label: "Sënduku" },
+  { href: "/#perse", label: "Përse ne" },
 ] as const;
 
 export const hero = {
@@ -52,19 +53,85 @@ export const formats = {
   ],
 };
 
-// Old Albanian objects shown in the "Sënduku" (dowry chest) section.
-export const heirlooms = {
+// Old Albanian objects shown on /senduku (the dowry chest page).
+// `model` will hold the path of the 3D file (e.g. "/models/qeleshe.glb" in /public)
+// once it exists; while it is null the page shows an empty display case.
+export type Heirloom = {
+  key: "qeleshe" | "xhubleta" | "lahuta" | "ibrik" | "djep" | "furka";
+  name: string;
+  text: string;
+  story: string;
+  material: string;
+  model: string | null;
+};
+
+export const heirlooms: {
+  title: string;
+  lead: string;
+  intro: string;
+  teaser: string;
+  cta: string;
+  modelPending: string;
+  items: Heirloom[];
+} = {
   title: "Sënduku i kujtimeve",
   lead: "Objekte të vjetra që do t'i shihni, prekni dhe dëgjoni gjatë vizitës.",
+  intro:
+    "Në çdo shtëpi shqiptare, sënduku ruante gjërat më të çmuara: pajën e nuses, veshjet e festës, kujtimet e brezave. Hapeni sëndukun tonë dhe rrotullojini objektet nga çdo anë, sikur t'i mbanit në dorë.",
+  teaser: "Qeleshja, xhubleta, lahuta, djepi… objektet e gjyshërve tanë, të gjitha në një vend.",
+  cta: "Hap sëndukun",
+  modelPending: "Modeli 3D së shpejti",
   items: [
-    { key: "qeleshe", name: "Qeleshja", text: "Kapela e bardhë prej leshi, simbol i burrërisë dhe nderit." },
-    { key: "xhubleta", name: "Xhubleta", text: "Veshja e lashtë e grave të Veriut, mbi 4000 vjet histori." },
-    { key: "lahuta", name: "Lahuta", text: "Instrumenti me një tel që shoqëronte këngët e kreshnikëve." },
-    { key: "ibrik", name: "Ibriku i bakrit", text: "Ena e bakrit për ujë e kafe, që shkëlqen pranë oxhakut." },
-    { key: "djep", name: "Djepi", text: "Djepi prej druri, i gdhendur me motive mbrojtëse." },
-    { key: "furka", name: "Furka", text: "Vegla me të cilën gjyshet tjerrnin leshin për qilima." },
+    {
+      key: "qeleshe",
+      name: "Qeleshja",
+      text: "Kapela e bardhë prej leshi, simbol i burrërisë dhe nderit.",
+      story: "Qeleshja punohet me dorë nga leshi i deles, i shtypur derisa bëhet shajak i fortë. Forma dhe lartësia ndryshojnë nga krahina në krahinë, dhe për shumë burra ishte pjesa që nuk mungonte kurrë nga veshja.",
+      material: "Lesh i shtypur (shajak)",
+      model: null,
+    },
+    {
+      key: "xhubleta",
+      name: "Xhubleta",
+      text: "Veshja e lashtë e grave të Veriut, mbi 4000 vjet histori.",
+      story: "Fundi në formë kambane, i qepur me rripa shajaku dhe i zbukuruar me gajtanë, vishej nga gratë e Malësisë. Çdo zbukurim tregonte moshën, krahinën dhe gjendjen e gruas që e mbante.",
+      material: "Shajak, lesh dhe gajtan",
+      model: null,
+    },
+    {
+      key: "lahuta",
+      name: "Lahuta",
+      text: "Instrumenti me një tel që shoqëronte këngët e kreshnikëve.",
+      story: "Lahuta gdhendet nga një copë e vetme druri dhe luhet me hark. Pranë oxhakut, lahutari këndonte për Mujin e Halilin, duke e ruajtur historinë gojë më gojë.",
+      material: "Dru i gdhendur, tel prej qime kali",
+      model: null,
+    },
+    {
+      key: "ibrik",
+      name: "Ibriku i bakrit",
+      text: "Ena e bakrit për ujë e kafe, që shkëlqen pranë oxhakut.",
+      story: "Bakërxhinjtë e farkëtonin me çekiç dhe e kallajisnin nga brenda. Ibriku i ndritshëm ishte krenaria e shtëpisë dhe shenjë që miku pritej gjithmonë me ujë të freskët.",
+      material: "Bakër i farkëtuar, i kallajisur",
+      model: null,
+    },
+    {
+      key: "djep",
+      name: "Djepi",
+      text: "Djepi prej druri, i gdhendur me motive mbrojtëse.",
+      story: "Djepi gdhendej nga babai ose gjyshi dhe trashëgohej brez pas brezi. Mbi të vendoseshin motive dhe hajmali që mendohej se e mbronin foshnjën nga syri i keq.",
+      material: "Dru arre ose pishe, i gdhendur",
+      model: null,
+    },
+    {
+      key: "furka",
+      name: "Furka",
+      text: "Vegla me të cilën gjyshet tjerrnin leshin për qilima.",
+      story: "Me furkën nën sqetull dhe boshtin në dorë, gratë tjerrnin leshin edhe kur ecnin pas bagëtive. Prej këtij peri thureshin qilimat, shajaku dhe veshjet e gjithë familjes.",
+      material: "Dru, lesh i patjerrë",
+      model: null,
+    },
   ],
-} as const;
+};
 
 export const why = {
   title: "Përse MBRESA?",

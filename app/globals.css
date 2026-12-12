@@ -511,6 +511,199 @@ ul {
   color: var(--c-red);
 }
 
+/* Home teaser for /senduku */
+.chest-teaser {
+  text-align: center;
+}
+.chest-teaser .heirloom-icon {
+  margin-bottom: 14px;
+}
+
+/* =====================================================================
+   /senduku page
+   ===================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+.breadcrumb a {
+  text-decoration: none;
+}
+.breadcrumb a:hover {
+  color: var(--c-red);
+}
+.breadcrumb span[aria-hidden] {
+  font-size: 0.6rem;
+  color: var(--c-ochre);
+}
+
+.chest-hero {
+  margin-top: 0;
+  padding-block: clamp(36px, 6vw, 64px);
+  text-align: center;
+}
+.chest-hero h1 {
+  color: var(--c-cream);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+.chest-index {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.chest-index a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 10px;
+  border: 1px solid rgba(200, 144, 46, 0.45);
+  border-radius: 999px;
+  color: var(--c-cream);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+.chest-index a:hover {
+  background: rgba(200, 144, 46, 0.18);
+}
+.chest-index svg {
+  width: 22px;
+  height: 22px;
+  color: var(--c-ochre);
+}
+
+.exhibit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding: clamp(32px, 5vw, 56px) 0;
+  scroll-margin-top: 16px;
+}
+.exhibit-flip .vitrine {
+  order: 2;
+}
+.exhibit-text h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+}
+.exhibit-sub {
+  font-style: italic;
+  color: var(--c-copper);
+}
+.exhibit-meta {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(125, 26, 23, 0.2);
+  font-size: 0.9rem;
+}
+.exhibit-meta dt {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--c-muted);
+  padding-top: 2px;
+}
+.exhibit-meta dd {
+  margin: 0;
+}
+
+/* Display case: walnut frame, glass sheen, spotlight. The 3D canvas will fill .vitrine-stage. */
+.vitrine {
+  margin: 0;
+}
+.vitrine-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 10px solid #3d2518;
+  border-radius: 6px 6px 0 0;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 38%, rgba(255, 228, 170, 0.35), transparent 70%),
+    radial-gradient(ellipse 40% 8% at 50% 82%, rgba(0, 0, 0, 0.45), transparent 70%),
+    linear-gradient(180deg, #2c1b12, #1a0f09);
+  box-shadow:
+    inset 0 0 0 1px var(--c-copper),
+    inset 0 0 40px rgba(0, 0, 0, 0.6),
+    0 0 0 3px var(--c-black);
+}
+/* Glass reflection */
+.vitrine-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.07) 42%, transparent 50%);
+  pointer-events: none;
+}
+.vitrine-icon {
+  width: 46%;
+  height: auto;
+  color: var(--c-ochre);
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+}
+.vitrine-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  border: 1px solid rgba(200, 144, 46, 0.5);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #d8c6a3;
+  background: rgba(0, 0, 0, 0.35);
+}
+.vitrine-plinth {
+  height: 22px;
+  margin: 0 -8px;
+  background: var(--tile-guard) 0 50% / 14px 14px repeat-x, #3d2518;
+  border: 3px solid var(--c-black);
+  box-shadow: 0 14px 22px rgba(43, 29, 22, 0.3);
+}
+
+.back-link {
+  text-align: center;
+  padding: 24px 0 8px;
+}
+
+@media (max-width: 760px) {
+  .exhibit {
+    grid-template-columns: 1fr;
+  }
+  .exhibit-flip .vitrine {
+    order: 0;
+  }
+  .vitrine {
+    max-width: 420px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
 /* =====================================================================
    Responsive
    ===================================================================== */

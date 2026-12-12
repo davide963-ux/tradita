@@ -1,44 +1,26 @@
+import Link from "next/link";
 import { CarpetFrame } from "@/components/CarpetFrame";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import {
   DiamondBullet,
   HeirloomIcon,
   KilimDivider,
-  KilimEagle,
   KilimMedallion,
 } from "@/components/Motifs";
 import {
-  brand,
   concept,
   experience,
-  footer,
   formats,
   heirlooms,
   hero,
-  nav,
   why,
 } from "@/lib/content";
 
 export default function Home() {
   return (
     <CarpetFrame>
-      <header className="site-header">
-        <a href="#top" className="logo" aria-label={`${brand.name} — kreu`}>
-          <KilimEagle className="logo-eagle" />
-          <span>
-            <strong>{brand.name}</strong>
-            <small>{brand.tagline}</small>
-          </span>
-        </a>
-        <nav aria-label="Navigimi kryesor">
-          <ul>
-            {nav.map((n) => (
-              <li key={n.href}>
-                <a href={n.href}>{n.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="top">
         <section className="hero">
@@ -112,18 +94,13 @@ export default function Home() {
 
         <KilimDivider />
 
-        <section id="senduku" className="section chest">
+        <section id="senduku" className="section chest chest-teaser">
+          <HeirloomIcon name="qeleshe" className="heirloom-icon" />
           <h2>{heirlooms.title}</h2>
-          <p className="section-lead">{heirlooms.lead}</p>
-          <ul className="grid grid-3">
-            {heirlooms.items.map((h) => (
-              <li key={h.key} className="heirloom">
-                <HeirloomIcon name={h.key} className="heirloom-icon" />
-                <h3>{h.name}</h3>
-                <p>{h.text}</p>
-              </li>
-            ))}
-          </ul>
+          <p className="section-lead">{heirlooms.teaser}</p>
+          <Link className="btn btn-primary" href="/senduku">
+            {heirlooms.cta}
+          </Link>
         </section>
 
         <KilimDivider />
@@ -142,10 +119,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <KilimEagle className="footer-eagle" />
-        <p>{footer.note}</p>
-      </footer>
+      <SiteFooter />
     </CarpetFrame>
   );
 }
