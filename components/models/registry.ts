@@ -1,6 +1,6 @@
 // Which heirlooms have a coded 3D model. Kept free of three.js imports so server
 // components can check it without pulling the 3D bundle.
-export const MODEL_KEYS = ["djep"] as const;
+export const MODEL_KEYS = ["qeleshe", "djep"] as const;
 export type ModelKey = (typeof MODEL_KEYS)[number];
 
 export function hasModel(key: string): key is ModelKey {

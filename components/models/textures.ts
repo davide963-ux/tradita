@@ -130,3 +130,148 @@ export function rosetteTexture() {
   ctx.fill();
   return toTexture(c);
 }
+
+/** Fine felt fuzz, used as a bump map so the wool doesn't look like plastic. */
+export function feltBumpTexture() {
+  const size = 256;
+  const { c, ctx } = canvas(size, size);
+  const img = ctx.createImageData(size, size);
+  let seed = 11;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = 150 + rnd() * 105;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(10, 5);
+  return t;
+}
+
+/**
+ * Red shield with the black double-headed eagle, drawn with paths on a
+ * transparent canvas (512×640). Used as a decal on the qeleshe.
+ */
+export function eagleShieldTexture() {
+  const { c, ctx } = canvas(512, 640);
+
+  // Shield: straight top and sides, curving to a point at the bottom.
+  ctx.fillStyle = "#d61f26";
+  ctx.beginPath();
+  ctx.moveTo(36, 24);
+  ctx.lineTo(476, 24);
+  ctx.lineTo(476, 400);
+  ctx.quadraticCurveTo(476, 560, 256, 624);
+  ctx.quadraticCurveTo(36, 560, 36, 400);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = ctx.strokeStyle = "#141010";
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  const half = () => {
+    // neck + head facing outwards
+    ctx.lineWidth = 24;
+    ctx.beginPath();
+    ctx.moveTo(262, 250);
+    ctx.quadraticCurveTo(262, 170, 290, 140);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(296, 132, 21, 0, Math.PI * 2);
+    ctx.fill();
+    // hooked beak
+    ctx.beginPath();
+    ctx.moveTo(310, 120);
+    ctx.quadraticCurveTo(344, 118, 346, 140);
+    ctx.quadraticCurveTo(332, 132, 314, 146);
+    ctx.closePath();
+    ctx.fill();
+    // tongue
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(318, 146);
+    ctx.lineTo(336, 158);
+    ctx.stroke();
+
+    // shoulder block joining body and wing
+    ctx.beginPath();
+    ctx.moveTo(256, 205);
+    ctx.lineTo(300, 175);
+    ctx.lineTo(304, 390);
+    ctx.lineTo(256, 385);
+    ctx.closePath();
+    ctx.fill();
+
+    // stacked wing feathers, longest at the top, tips curling up
+    const lengths = [150, 168, 166, 158, 146, 128, 106, 82];
+    lengths.forEach((len, i) => {
+      const y = 186 + i * 26;
+      ctx.lineWidth = 20 - i * 0.8;
+      ctx.beginPath();
+      ctx.moveTo(290, y);
+      ctx.quadraticCurveTo(290 + len * 0.6, y + 6, 290 + len, y - 26 + i * 2.5);
+      ctx.stroke();
+    });
+
+    // tail feathers fanning down
+    ctx.lineWidth = 16;
+    for (const [x, y] of [
+      [276, 520],
+      [298, 502],
+      [316, 478],
+    ]) {
+      ctx.beginPath();
+      ctx.moveTo(258, 380);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+
+    // leg with talons
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    ctx.moveTo(282, 392);
+    ctx.lineTo(334, 432);
+    ctx.stroke();
+    ctx.lineWidth = 5;
+    for (const [x, y] of [
+      [352, 424],
+      [356, 440],
+      [346, 454],
+    ]) {
+      ctx.beginPath();
+      ctx.moveTo(334, 432);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+  };
+
+  half();
+  ctx.save();
+  ctx.translate(512, 0);
+  ctx.scale(-1, 1);
+  half();
+  ctx.restore();
+
+  // body + central tail feather
+  ctx.beginPath();
+  ctx.ellipse(256, 300, 34, 82, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.lineWidth = 18;
+  ctx.beginPath();
+  ctx.moveTo(256, 380);
+  ctx.lineTo(256, 540);
+  ctx.stroke();
+
+  // eyes
+  ctx.fillStyle = "#d61f26";
+  for (const x of [302, 210]) {
+    ctx.beginPath();
+    ctx.arc(x, 127, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  return toTexture(c);
+}

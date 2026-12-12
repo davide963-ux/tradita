@@ -4,12 +4,15 @@ import { Canvas } from "@react-three/fiber";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { useSyncExternalStore, type ReactNode } from "react";
 import Djep from "./Djep";
+import Qeleshe from "./Qeleshe";
 import type { ModelKey } from "./registry";
 
 type Framing = { model: ReactNode; camera: [number, number, number]; target: [number, number, number] };
 
 function framing(name: ModelKey, animate: boolean): Framing {
   switch (name) {
+    case "qeleshe":
+      return { model: <Qeleshe />, camera: [0.3, 0.5, 2.15], target: [0, 0.28, 0] };
     case "djep":
       return { model: <Djep animate={animate} />, camera: [1.65, 1.05, 1.8], target: [0, 0.26, 0] };
   }
