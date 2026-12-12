@@ -275,3 +275,153 @@ export function eagleShieldTexture() {
 
   return toTexture(c);
 }
+
+/* ------------------------------------------------------------------ */
+/* Ibrik (copper jug): hammered dimples + engraved bands.               */
+/* ------------------------------------------------------------------ */
+
+/** Hammer marks: overlapping soft dimples, darker = lower (bump map). */
+function drawDimples(ctx: CanvasRenderingContext2D, w: number, h: number, seed: number) {
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, w, h);
+  for (let i = 0; i < (w * h) / 500; i++) {
+    const x = rnd() * w;
+    const y = rnd() * h;
+    const r = 10 + rnd() * 18;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, "rgba(0,0,0,0.22)");
+    g.addColorStop(0.7, "rgba(0,0,0,0.06)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+export type EngraveBand = { top: number; bottom: number; flowers: number };
+
+/**
+ * Engraved ornament bands (scallops, rope lines, vine with rosettes).
+ * `bands` are in canvas-fraction units (0 = top of canvas = top of the lathe).
+ * The canvas covers a quarter of the circumference; the texture repeats ×4.
+ */
+function drawEngraving(ctx: CanvasRenderingContext2D, w: number, h: number, bands: EngraveBand[]) {
+  ctx.strokeStyle = ctx.fillStyle = "rgba(40, 18, 8, 0.9)";
+  ctx.lineCap = "round";
+
+  const line = (y: number, width = 2) => {
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  };
+  const rope = (y: number, gap: number) => {
+    line(y - gap / 2, 1.5);
+    line(y + gap / 2, 1.5);
+    ctx.lineWidth = 1.5;
+    for (let x = 0; x < w; x += 7) {
+      ctx.beginPath();
+      ctx.moveTo(x, y + gap / 2);
+      ctx.lineTo(x + 5, y - gap / 2);
+      ctx.stroke();
+    }
+  };
+  const scallops = (y: number, size: number, down: boolean) => {
+    const n = Math.round(w / (size * 2));
+    const step = w / n;
+    ctx.lineWidth = 1.6;
+    for (let i = 0; i < n; i++) {
+      const cx = i * step + step / 2;
+      ctx.beginPath();
+      ctx.arc(cx, y, step / 2, down ? 0 : Math.PI, down ? Math.PI : Math.PI * 2);
+      ctx.stroke();
+      // trefoil dot cluster in each scallop
+      const dy = down ? size * 0.45 : -size * 0.45;
+      for (const [ox, oy] of [
+        [0, dy],
+        [-3, dy * 0.6],
+        [3, dy * 0.6],
+      ]) {
+        ctx.beginPath();
+        ctx.arc(cx + ox, y + oy, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  };
+  const rosette = (cx: number, cy: number, r: number) => {
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+      ctx.beginPath();
+      ctx.ellipse(cx + Math.cos(a) * r * 0.45, cy + Math.sin(a) * r * 0.45, r * 0.42, r * 0.22, a, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.14, 0, Math.PI * 2);
+    ctx.fill();
+  };
+
+  for (const b of bands) {
+    const top = b.top * h;
+    const bottom = b.bottom * h;
+    const bh = bottom - top;
+    scallops(top + bh * 0.07, bh * 0.07, true);
+    rope(top + bh * 0.2, bh * 0.05);
+    rope(bottom - bh * 0.2, bh * 0.05);
+    scallops(bottom - bh * 0.07, bh * 0.07, true);
+    // vine + rosettes in the middle
+    const mid = top + bh * 0.5;
+    const amp = bh * 0.14;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 4) {
+      const y = mid + Math.sin((x / w) * Math.PI * 2 * b.flowers) * amp;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    for (let i = 0; i < b.flowers; i++) {
+      rosette(((i + 0.25) / b.flowers) * w, mid, bh * 0.17);
+      // small leaf curls between flowers
+      const lx = ((i + 0.75) / b.flowers) * w;
+      ctx.beginPath();
+      ctx.ellipse(lx, mid, bh * 0.08, bh * 0.04, 0.5, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+}
+
+/** Colour map (engraved lines darken the copper) + bump map (dimples + lines). */
+export function ibrikBodyTextures(bands: EngraveBand[]) {
+  const W = 512;
+  const H = 1024;
+  const a = canvas(W, H);
+  a.ctx.fillStyle = "#ffffff";
+  a.ctx.fillRect(0, 0, W, H);
+  drawEngraving(a.ctx, W, H, bands);
+
+  const b = canvas(W, H);
+  drawDimples(b.ctx, W, H, 3);
+  drawEngraving(b.ctx, W, H, bands);
+
+  const map = toTexture(a.c, [4, 1]);
+  const bump = new THREE.CanvasTexture(b.c);
+  bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
+  bump.repeat.set(4, 1);
+  return { map, bump };
+}
+
+export function hammeredBumpTexture(repeat: [number, number] = [4, 2]) {
+  const { c, ctx } = canvas(512, 512);
+  drawDimples(ctx, 512, 512, 5);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(...repeat);
+  return t;
+}
