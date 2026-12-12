@@ -1,0 +1,574 @@
+/* =====================================================================
+   MBRESA — global styles
+   Palette taken from Albanian kilims (Tropojë / Kukës / Lumë style):
+   madder red, walnut black, undyed wool cream, ochre, copper.
+   ===================================================================== */
+
+:root {
+  --c-red: #7d1a17;
+  --c-red-dark: #5c100e;
+  --c-black: #1c1410;
+  --c-cream: #efe2c4;
+  --c-paper: #f6ecd6;
+  --c-ochre: #c8902e;
+  --c-copper: #b0643a;
+  --c-ink: #2b1d16;
+  --c-muted: #6b5546;
+
+  /* Woven tiles as inline SVG so the frame costs zero network requests. */
+  --tile-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' fill='%237d1a17'/%3E%3Cpath d='M0 0h12L0 12zM60 0H48l12 12zM0 60h12L0 48zM60 60H48l12-12z' fill='%23c8902e'/%3E%3Cpolygon points='30,3 57,30 30,57 3,30' fill='%231c1410'/%3E%3Cpolygon points='30,11 49,30 30,49 11,30' fill='%23efe2c4'/%3E%3Cpolygon points='30,17 43,30 30,43 17,30' fill='%237d1a17'/%3E%3Cpolygon points='30,24 36,30 30,36 24,30' fill='%23c8902e'/%3E%3Cpath d='M28 0h4v3h-4zM28 57h4v3h-4zM0 28h3v4H0zM57 28h3v4h-3z' fill='%23efe2c4'/%3E%3C/svg%3E");
+  --tile-guard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Crect width='14' height='14' fill='%23efe2c4'/%3E%3Cpolygon points='7,2 12,7 7,12 2,7' fill='%231c1410'/%3E%3Crect x='6' y='6' width='2' height='2' fill='%23c8902e'/%3E%3Cpath d='M0 0h2v2H0zM12 0h2v2h-2zM0 12h2v2H0zM12 12h2v2h-2z' fill='%237d1a17'/%3E%3C/svg%3E");
+
+  --band: 46px;   /* outer rug border width */
+  --guard: 12px;  /* inner guard stripe width */
+  --fringe: 30px; /* tassel length */
+
+  --radius: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--c-ink);
+  /* Wooden floor the rug lies on: planks + fine grain. */
+  background-color: #3a2316;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 2px, transparent 2px 160px),
+    repeating-linear-gradient(90deg, rgba(255, 220, 170, 0.035) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 23px),
+    linear-gradient(180deg, #4a2d1c, #2e1b11);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), Georgia, serif;
+  color: var(--c-red);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: var(--c-red);
+  color: var(--c-cream);
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-ochre);
+  outline-offset: 3px;
+}
+
+/* =====================================================================
+   The rug frame
+   ===================================================================== */
+
+.floor {
+  padding: calc(var(--fringe) + 28px) 20px;
+}
+
+.rug {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--band);
+  background: var(--tile-band) 0 0 / var(--band) var(--band) round;
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 60px rgba(0, 0, 0, 0.55),
+    0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* Fringes (thekë) at both ends of the rug. */
+.rug::before,
+.rug::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: var(--fringe);
+  background:
+    repeating-linear-gradient(90deg, var(--c-cream) 0 2px, #cdb98f 2px 3px, transparent 3px 7px);
+  pointer-events: none;
+}
+.rug::before {
+  bottom: 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
+  mask-image: linear-gradient(to top, #000 55%, transparent);
+}
+.rug::after {
+  top: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.rug-guard {
+  padding: var(--guard);
+  background: var(--tile-guard) 0 0 / var(--guard) var(--guard) round;
+  box-shadow: 0 0 0 3px var(--c-black);
+}
+
+.rug-field {
+  position: relative;
+  padding: 28px clamp(18px, 4vw, 56px) 40px;
+  /* Undyed wool: faint warp/weft lines. */
+  background-color: var(--c-paper);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(125, 26, 23, 0.025) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(43, 29, 22, 0.025) 0 1px, transparent 1px 4px);
+  box-shadow: 0 0 0 3px var(--c-black);
+}
+
+/* =====================================================================
+   Header
+   ===================================================================== */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(125, 26, 23, 0.25);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.logo-eagle {
+  width: 46px;
+  height: auto;
+  color: var(--c-red);
+}
+.logo strong {
+  display: block;
+  font-family: var(--font-display), serif;
+  font-size: 1.75rem;
+  letter-spacing: 0.08em;
+  color: var(--c-red);
+  line-height: 1;
+}
+.logo small {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.site-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+.site-header nav a {
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+.site-header nav a:hover {
+  color: var(--c-red);
+  border-color: var(--c-ochre);
+}
+
+/* =====================================================================
+   Hero
+   ===================================================================== */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding: clamp(32px, 6vw, 72px) 0;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-copper);
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 5.4vw, 4.2rem);
+  font-weight: 600;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--c-black);
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--c-muted);
+  max-width: 34em;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.2s, background-color 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn-primary {
+  background: var(--c-red);
+  color: var(--c-cream);
+  box-shadow: 0 0 0 3px var(--c-paper), 0 0 0 5px var(--c-red);
+}
+.btn-primary:hover {
+  background: var(--c-red-dark);
+}
+.btn-ghost {
+  border: 2px solid var(--c-red);
+  color: var(--c-red);
+}
+
+.hero-art {
+  display: flex;
+  justify-content: center;
+}
+.medallion {
+  width: min(100%, 400px);
+  height: auto;
+  box-shadow:
+    0 0 0 4px var(--c-black),
+    0 0 0 9px var(--c-cream),
+    0 0 0 12px var(--c-black),
+    0 22px 40px rgba(43, 29, 22, 0.35);
+}
+
+/* =====================================================================
+   Sections
+   ===================================================================== */
+
+.kilim-divider {
+  display: block;
+  width: min(100%, 360px);
+  height: 24px;
+  margin: 8px auto;
+}
+
+.section {
+  padding: clamp(32px, 5vw, 56px) 0;
+}
+.section h2 {
+  text-align: center;
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+}
+.section-lead {
+  text-align: center;
+  max-width: 44em;
+  margin: 0 auto 32px;
+  color: var(--c-muted);
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card,
+.format,
+.heirloom {
+  position: relative;
+  background: rgba(255, 250, 238, 0.7);
+  border: 1px solid rgba(125, 26, 23, 0.18);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.card:hover,
+.format:hover,
+.heirloom:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(43, 29, 22, 0.12);
+}
+.card h3,
+.format h3,
+.heirloom h3 {
+  font-size: 1.3rem;
+}
+.card p,
+.format p,
+.heirloom p {
+  margin: 0;
+  color: var(--c-muted);
+}
+
+.card {
+  padding-left: 60px;
+}
+.card-bullet {
+  position: absolute;
+  left: 22px;
+  top: 28px;
+  width: 22px;
+  height: 22px;
+}
+
+/* Concept facts */
+.facts {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px 56px;
+  margin: 0;
+}
+.facts div {
+  text-align: center;
+}
+.facts dt {
+  font-family: var(--font-display), serif;
+  font-size: 2.6rem;
+  color: var(--c-red);
+  line-height: 1;
+}
+.facts dd {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+/* Format cards get a woven strip on top, like a rug runner. */
+.format {
+  overflow: hidden;
+  padding-top: 40px;
+}
+.format::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 14px;
+  background: var(--tile-guard) 0 0 / 14px 14px repeat-x;
+  border-bottom: 2px solid var(--c-black);
+}
+.format-num {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--c-ochre);
+}
+.format-sub {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-copper) !important;
+  margin-bottom: 10px !important;
+}
+
+/* Heirloom chest — darker, like the inside of a walnut sënduk. */
+.chest {
+  margin: 24px calc(-1 * clamp(18px, 4vw, 56px));
+  padding-inline: clamp(18px, 4vw, 56px);
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 120px),
+    linear-gradient(180deg, #3d2518, #2a180f);
+  border-block: 3px solid var(--c-black);
+  box-shadow: inset 0 0 0 1px var(--c-copper);
+}
+.chest h2 {
+  color: var(--c-cream);
+}
+.chest .section-lead {
+  color: #d8c6a3;
+}
+.chest + .kilim-divider {
+  margin-top: 24px;
+}
+.heirloom {
+  text-align: center;
+  background: rgba(239, 226, 196, 0.06);
+  border-color: rgba(200, 144, 46, 0.35);
+}
+.heirloom h3 {
+  color: var(--c-cream);
+}
+.heirloom p {
+  color: #d1bfa0;
+}
+.heirloom-icon {
+  width: 64px;
+  height: 64px;
+  padding: 10px;
+  margin-bottom: 10px;
+  color: var(--c-ochre);
+  border: 2px solid var(--c-copper);
+  border-radius: 50%;
+}
+
+/* Why */
+.why-list {
+  display: grid;
+  gap: 14px;
+  max-width: 560px;
+  margin: 0 auto 40px;
+}
+.why-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.1rem;
+}
+.why-bullet {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* Red ribbon, as on the flyer. */
+.banner {
+  margin: 0 auto;
+  max-width: 900px;
+  padding: 18px 64px;
+  text-align: center;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+  color: var(--c-cream);
+  background: var(--c-red);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 50%, 100% 100%, 0 100%, 28px 50%);
+}
+
+/* =====================================================================
+   Footer
+   ===================================================================== */
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(125, 26, 23, 0.25);
+  font-size: 0.85rem;
+  color: var(--c-muted);
+}
+.site-footer p {
+  margin: 0;
+}
+.footer-eagle {
+  width: 26px;
+  height: auto;
+  color: var(--c-red);
+}
+
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-art {
+    order: -1;
+  }
+  .medallion {
+    width: min(70%, 320px);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  :root {
+    --band: 24px;
+    --guard: 8px;
+    --fringe: 20px;
+  }
+  .floor {
+    padding-inline: 8px;
+  }
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .site-header {
+    justify-content: center;
+    text-align: center;
+  }
+  .site-header ul {
+    justify-content: center;
+  }
+  .logo {
+    text-align: left;
+  }
+  .logo small {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+  .banner {
+    padding: 16px 40px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%, 16px 50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
