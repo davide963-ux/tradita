@@ -425,3 +425,84 @@ export function hammeredBumpTexture(repeat: [number, number] = [4, 2]) {
   t.repeat.set(...repeat);
   return t;
 }
+
+/* ------------------------------------------------------------------ */
+/* Furka (distaff) + boshti (spindle)                                   */
+/* ------------------------------------------------------------------ */
+
+/** Carved groove pattern for the distaff stick (transparent; dark = cut). 64×1024. */
+export function stickCarvingTexture() {
+  const { c, ctx } = canvas(64, 1024);
+  ctx.strokeStyle = ctx.fillStyle = "rgba(45, 24, 10, 0.75)";
+  ctx.lineCap = "round";
+  // edge lines
+  ctx.lineWidth = 2;
+  for (const x of [6, 58]) {
+    ctx.beginPath();
+    ctx.moveTo(x, 8);
+    ctx.lineTo(x, 1016);
+    ctx.stroke();
+  }
+  // alternating chevrons and notched dots, as knife-cut folk ornament
+  for (let y = 24; y < 1000; y += 46) {
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(14, y);
+    ctx.lineTo(32, y + 16);
+    ctx.lineTo(50, y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(32, y + 32, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  return toTexture(c);
+}
+
+/** Lattice of small diamonds for the distaff head plate (transparent). */
+export function headCarvingTexture() {
+  const { c, ctx } = canvas(256, 256);
+  ctx.strokeStyle = "rgba(45, 24, 10, 0.75)";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(14, 14, 228, 228);
+  ctx.lineWidth = 3;
+  for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 3; j++) {
+      const cx = 56 + i * 72;
+      const cy = 56 + j * 72;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 28);
+      ctx.lineTo(cx + 28, cy);
+      ctx.lineTo(cx, cy + 28);
+      ctx.lineTo(cx - 28, cy);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+  return toTexture(c);
+}
+
+/** Cross-wound spun yarn on the spindle cop: colour map + bump map. */
+export function yarnCopTextures() {
+  const W = 512;
+  const { c, ctx } = canvas(W, W);
+  ctx.fillStyle = "#e7dcc6";
+  ctx.fillRect(0, 0, W, W);
+  let seed = 19;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 900; i++) {
+    const y = rnd() * W * 1.4 - W * 0.2;
+    const dir = rnd() < 0.5 ? 1 : -1;
+    const shade = 150 + rnd() * 90;
+    ctx.strokeStyle = `rgba(${shade}, ${shade - 12}, ${shade - 35}, 0.55)`;
+    ctx.lineWidth = 1 + rnd() * 2;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(W, y + dir * W * 0.35);
+    ctx.stroke();
+  }
+  const map = toTexture(c, [3, 2]);
+  const bump = new THREE.CanvasTexture(c);
+  bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
+  bump.repeat.set(3, 2);
+  return { map, bump };
+}
